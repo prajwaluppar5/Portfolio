@@ -74,9 +74,12 @@ const count = $('#loaderCount');
 const bar = $('#loaderBar');
 const hello = $('#loaderHello');
 let stepShown = 0;
+// Short on a first visit, near-instant on a repeat visit in the same tab session
+let seen = false;
+try { seen = sessionStorage.getItem('pu-seen') === '1'; sessionStorage.setItem('pu-seen', '1'); } catch (e) {}
 gsap.to(loader, {
   p: 100,
-  duration: reduceMotion ? 0.4 : 2.6,
+  duration: reduceMotion || seen ? 0.3 : 1.2,
   ease: 'power2.inOut',
   onUpdate() {
     const v = Math.round(loader.p);
@@ -101,7 +104,7 @@ function intro() {
       ScrollTrigger.refresh();
     },
   });
-  tl.to('#loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' })
+  tl.to('#loader', { yPercent: -100, duration: seen ? 0.6 : 0.85, ease: 'expo.inOut' })
     .set('#loader', { display: 'none' })
     .to(heroSplits.flatMap((s) => s.chars), { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.035 }, '-=0.55')
     .from('.hero__meta, .hero__bottom, .header', { opacity: 0, y: 20, duration: 1, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' }, '-=1');
@@ -209,6 +212,8 @@ gsap.to(aboutSplit.words, {
 $$('[data-count]').forEach((el) => {
   const o = { v: 0 };
   const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  // The real value is in the HTML (for crawlers and no-JS); reset it so it can count up
+  if (!reduceMotion) el.textContent = pre + '0' + suf;
   ScrollTrigger.create({
     trigger: el, start: 'top 88%', once: true,
     onEnter: () => gsap.to(o, { v: +el.dataset.count, duration: 1.8, ease: 'power3.out', onUpdate: () => (el.textContent = pre + Math.round(o.v) + suf) }),
@@ -455,3 +460,11 @@ $$('.card__mesh').forEach((box) => {
 });
 
 addEventListener('load', () => ScrollTrigger.refresh());
+
+/* ---------------- CV download: only show once the PDF is actually there ---------------- */
+const cvLinks = document.querySelectorAll('.cv-link');
+if (cvLinks.length) {
+  fetch(cvLinks[0].getAttribute('href'), { method: 'HEAD' })
+    .then((r) => { if (r.ok) cvLinks.forEach((a) => a.classList.remove('is-hidden')); })
+    .catch(() => {});
+}
