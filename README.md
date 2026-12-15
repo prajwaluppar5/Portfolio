@@ -55,6 +55,11 @@ of birth are deliberately left out because the site is public-facing. To add a 3
 and `pickS()` in the shader in `scene.js` (currently 7 shapes, indices 0–6). Which shapes appear where is the `KEYS` list in `js/main.js`
 (one keyframe per section; bodies A and B each own half the particles, so the same shape at the same spot reads as one model).
 
+## CV download and link previews
+
+- **CV:** put the public CV at `cv/Prajwal_Uppar_CV.pdf`. The "Download CV" buttons (hero and Contact) stay hidden until that file exists. Use a version without phone number or date of birth.
+- **Link previews:** `og.jpg` (1200×630) is the image LinkedIn, WhatsApp and others show. Regenerate it if the hero changes.
+
 ## Licences
 
 three.js (MIT), Lenis (MIT), GSAP (free GreenSock standard licence), fonts (SIL OFL 1.1).
