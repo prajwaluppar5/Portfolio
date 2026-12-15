@@ -226,8 +226,6 @@ gsap.from('.stat', { y: 60, opacity: 0, stagger: 0.08, duration: 1, ease: 'power
    position and shape they read as one model; in pairs they split apart. Every
    section is a keyframe with a "hold" scroll range; between holds both bodies fly
    to the next layout while morphing, so every change uses the same motion. */
-const hudCase = $('#hudCase');
-const hudProg = $('#hudProg');
 const SHAPE = { gyroid: 0, amca: 1, tejas: 2, car: 3, mono: 4, gear: 5, molar: 6 };
 
 function layouts() {
@@ -254,12 +252,12 @@ function layouts() {
 
 // keyframes: el = section, a/b = [shape, layout key, scale factor]
 const KEYS = [
-  { el: '.hero', a: ['gyroid', 'hero'], b: ['gyroid', 'hero'], hud: 'LC0 · Gyroid lattice', rings: 0.22, holdTop: 0, holdEnd: 0.12 },
-  { el: '.chapter[data-key="ch1"]', a: ['amca', 'pairA', 0.7], b: ['tejas', 'pairB', 0.7], hud: 'LC1 · Aerospace' },
-  { el: '.chapter[data-key="ch2"]', a: ['car', 'pairA', 0.72], b: ['mono', 'pairB', 0.72], hud: 'LC2 · Motorsport' },
-  { el: '.chapter[data-key="ch3"]', a: ['gear', 'right'], b: ['gear', 'right'], hud: 'LC3 · Research', rings: 0.12 },
-  { el: '.chapter[data-key="ch4"]', a: ['molar', 'left', 0.82], b: ['molar', 'left', 0.82], hud: 'LC4 · Biomechanics', rings: 0.12 },
-  { el: '.contact', a: ['gyroid', 'contact'], b: ['gyroid', 'contact'], hud: 'LC5 · Your problem', rings: 0.22, holdEnd: 99 },
+  { el: '.hero', a: ['gyroid', 'hero'], b: ['gyroid', 'hero'], rings: 0.22, holdTop: 0, holdEnd: 0.12 },
+  { el: '.chapter[data-key="ch1"]', a: ['amca', 'pairA', 0.7], b: ['tejas', 'pairB', 0.7] },
+  { el: '.chapter[data-key="ch2"]', a: ['car', 'pairA', 0.72], b: ['mono', 'pairB', 0.72] },
+  { el: '.chapter[data-key="ch3"]', a: ['gear', 'right'], b: ['gear', 'right'], rings: 0.12 },
+  { el: '.chapter[data-key="ch4"]', a: ['molar', 'left', 0.82], b: ['molar', 'left', 0.82], rings: 0.12 },
+  { el: '.contact', a: ['gyroid', 'contact'], b: ['gyroid', 'contact'], rings: 0.22, holdEnd: 99 },
 ];
 let ranges = [];
 function measure() {
@@ -337,8 +335,6 @@ function update3D(dt = 1 / 60) {
     st.x = p.x; st.y = p.y; st.scale = p.scale;
   }
   gl.view.ringOpacity = (kf.rings || 0) * (1 - t) + (kt.rings || 0) * t;
-  const k = t < 0.5 ? kf : kt;
-  hudCase.textContent = k.hud;
 }
 
 if (gl) {
@@ -355,18 +351,6 @@ if (gl) {
       .from(title.chars, { yPercent: 100, opacity: 0, stagger: 0.025, duration: 0.8, ease: 'expo.out' }, 0.2)
       .from(inner.querySelectorAll('li, .chips span'), { opacity: 0, x: -16, stagger: 0.05, duration: 0.6 }, 0.4);
   });
-
-  // slide the HUD out of the way while the stats row passes behind it
-  // (also while the footer is on screen)
-  // (measured live: positions shift once the projects section is pinned)
-  const hudEl = $('.hud'), statsEl = $('.stats'), footEl = $('.footer');
-  const tuck = () => {
-    const vh = innerHeight, sr = statsEl.getBoundingClientRect(), fr = footEl.getBoundingClientRect();
-    hudEl.classList.toggle('is-tucked', (sr.top < vh && sr.bottom > vh - 140) || fr.top < vh);
-  };
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: tuck, onRefresh: tuck });
-  gsap.to('.hud', { opacity: 1, scrollTrigger: { trigger: '.about', start: 'top 80%', end: 'top 40%', scrub: true } });
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => (hudProg.textContent = String(Math.round(s.progress * 100)).padStart(3, '0') + '%') });
 }
 
 /* ---------------- Projects: pinned horizontal scroll ---------------- */
@@ -445,7 +429,7 @@ function drawMesh(canvas, seed, time = 0) {
   ctx.fillStyle = '#ecebe4'; ctx.font = '10px "JetBrains Mono", monospace';
   ctx.fillText('NODES ' + (nx + 1) * (ny + 1) + ' · ELEM ' + nx * ny * 2, 10, 14);
 }
-$$('.card__mesh').forEach((box) => {
+$$('.card__mesh[data-seed]').forEach((box) => {
   const c = document.createElement('canvas');
   c.width = 480; c.height = 360;
   box.appendChild(c);
@@ -457,6 +441,14 @@ $$('.card__mesh').forEach((box) => {
   const loop = (t) => { drawMesh(c, seed, (t - t0) / 1000); raf = requestAnimationFrame(loop); };
   card.addEventListener('pointerenter', () => { t0 = performance.now(); raf = requestAnimationFrame(loop); });
   card.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); drawMesh(c, seed); });
+});
+
+// thesis card: cross-fade the real figures (concept, then Models A, B, C)
+$$('.card__gallery').forEach((g) => {
+  const figs = g.querySelectorAll('figure');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0;
+  setInterval(() => { figs[i].classList.remove('is-on'); i = (i + 1) % figs.length; figs[i].classList.add('is-on'); }, 2800);
 });
 
 addEventListener('load', () => ScrollTrigger.refresh());

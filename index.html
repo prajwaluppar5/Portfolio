@@ -74,12 +74,6 @@
     <div class="header__meta mono"><span class="pulse"></span><span id="clock">--:--</span> KA, DE</div>
   </header>
 
-  <!-- ===== Scroll HUD ===== -->
-  <aside class="hud mono" aria-hidden="true">
-    <div class="hud__row"><span>Load case</span><b id="hudCase">LC0 · Gyroid lattice</b></div>
-    <div class="hud__row"><span>Progress</span><b id="hudProg">000%</b></div>
-    <div class="hud__legend"><i></i><span>low</span><span>high</span></div>
-  </aside>
 
   <main id="smooth">
     <!-- ===== Hero ===== -->
@@ -209,7 +203,12 @@
           <a class="card" data-cursor="Drag" tabindex="0"><div class="card__mesh" data-seed="5"></div><span class="card__no mono">P.05 · Motorsport</span><h3 class="display">H₂ tank cage</h3><p>1D beam model of the support cage. Linear and non-linear statics. Lighter clamps.</p><span class="card__tag mono">1D FE · Non-linear</span></a>
           <a class="card" data-cursor="Drag" tabindex="0"><div class="card__mesh" data-seed="6"></div><span class="card__no mono">P.06 · Multiphysics</span><h3 class="display">E-motor coupling</h3><p>Maxwell electromagnetics for torque, efficiency and losses, coupled to thermal and structural.</p><span class="card__tag mono">Maxwell · Thermal</span></a>
           <a class="card" data-cursor="Drag" tabindex="0"><div class="card__mesh" data-seed="7"></div><span class="card__no mono">P.07 · Fracture</span><h3 class="display">SMART crack growth</h3><p>Crack propagation in Ansys, with APDL scripts that pull crack-front coordinates every step.</p><span class="card__tag mono">Ansys · APDL</span></a>
-          <a class="card" data-cursor="Drag" tabindex="0"><div class="card__mesh" data-seed="8"></div><span class="card__no mono">P.08 · Research</span><h3 class="display">Molar under bite</h3><p>CT scan → FE mesh → seven bite load cases. Where does enamel crack first?</p><span class="card__tag mono">Biomechanics · Thesis</span></a>
+          <a class="card" data-cursor="Drag" tabindex="0"><div class="card__mesh card__gallery">
+            <figure class="is-on"><img src="assets/thesis/fissure-concept.webp" width="1000" height="600" loading="lazy" alt="Cross-section of the molar: cusp loads from above, fissure base circled, arrows showing the fissure opening; enamel, dentin and pulp labelled" /><figcaption class="mono">Cusp loads open the fissure base</figcaption></figure>
+            <figure><img src="assets/thesis/model-a-lc1.webp" width="1000" height="626" loading="lazy" alt="Ansys plot, Model A: maximum principal stress in the enamel, occlusal view, load case 1" /><figcaption class="mono">Model A · with pulp · LC1</figcaption></figure>
+            <figure><img src="assets/thesis/model-b-lc1.webp" width="1000" height="626" loading="lazy" alt="Ansys plot, Model B: pulp given dentin properties, maximum principal stress, load case 1" /><figcaption class="mono">Model B · pulp as dentin · LC1</figcaption></figure>
+            <figure><img src="assets/thesis/model-c-lc1.webp" width="1000" height="628" loading="lazy" alt="Ansys plot, Model C: Model B plus fissure sealants, maximum principal stress, load case 1" /><figcaption class="mono">Model C · + fissure sealants · LC1</figcaption></figure>
+          </div><span class="card__no mono">P.08 · Research</span><h3 class="display">Molar under bite</h3><p>CT scan → FE mesh → seven bite load cases. Where does enamel crack first?</p><span class="card__tag mono">Biomechanics · Thesis</span></a>
         </div>
       </div>
     </section>

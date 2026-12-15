@@ -23,17 +23,19 @@ No build step. All libraries and fonts are saved in `vendor/` and `fonts/`, so i
 | Hero | Name on the left, a particle gyroid lattice sphere on the right that assembles from an explosion |
 | Marquee | Infinite ticker that speeds up and reverses with scroll velocity |
 | About | Words light up as you scroll; stats count up |
-| Experience | Cards centred. One scroll-scrubbed system: the gyroid splits into **LCA Tejas** (left) + **AMCA** (right), these re-form into the **CFRP monocoque** + **KA-RaceIng FS car**, then the halves join into one **gear**, then a **molar**, and back to the gyroid at Contact |
-| Projects | Pinned horizontal scroll; each card has a procedural FE contour plot that deforms on hover |
+| Experience | Cards centred. One scroll-scrubbed system: the gyroid splits into **LCA Tejas** (left) + **AMCA** (right), these re-form into the **CFRP monocoque** + **KA-RaceIng FS car**, then the halves join into one **gear**, then the **thesis molar** (sampled from the real CT-derived FE mesh), and back to the gyroid at Contact |
+| Projects | Pinned horizontal scroll; each card has a procedural FE contour plot that deforms on hover; the thesis card cycles through real thesis figures |
 | Toolkit / Contact | Hover fills, magnetic buttons, Karlsruhe live clock, custom cursor with labels |
 
 The particles are coloured like an FEA result plot (blue → red, low → high stress). Moving the cursor scatters nearby particles; they re-form when it stops.
 
 ## Where the "3D assets" come from
 
-There are none to license. Every shape is generated in code in `js/shapes.js` (three.js primitives,
-extrusions and vertex displacement), then sampled into particles in `js/scene.js`. Project thumbnails are
-drawn on a 2D canvas in `js/main.js`.
+There are none to license. Every shape except the molar is generated in code in `js/shapes.js` (three.js primitives,
+extrusions and vertex displacement), then sampled into particles in `js/scene.js`. The molar is
+`assets/molar.bin`: 50 000 points sampled from the outer surface of my own thesis FE mesh (enamel, dentin, pulp).
+Project thumbnails are drawn on a 2D canvas in `js/main.js`, except the thesis card, which shows my own
+thesis figures and Ansys results from `assets/thesis/`.
 
 ## Files
 
